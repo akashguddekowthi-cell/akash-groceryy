@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+</head>
+
+<body style="text-align:center;font-family:Arial">
+
+<h1>Create Account</h1>
+
+<input id="email" placeholder="Email">
+<br><br>
+
+<input id="password" type="password" placeholder="Password">
+<br><br>
+
+<button onclick="signup()">Sign Up</button>
+
+<script>
+
+function signup(){
+
+let email=document.getElementById("email").value
+let pass=document.getElementById("password").value
+
+localStorage.setItem("email",email)
+localStorage.setItem("password",pass)
+
+alert("Account created")
+
+window.location.href="login.html"
+
+}
+
+</script>
+
+</body>
+</html>

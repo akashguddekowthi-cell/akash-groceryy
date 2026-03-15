@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Akash Grocery Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+
+<div class="login-card">
+
+<h1 class="logo">Akash Grocery</h1>
+<p class="tagline">Fresh And Healthy</p>
+
+<h2>Welcome Back</h2>
+
+<input id="email" type="text" placeholder="Email or Username">
+<input id="password" type="password" placeholder="Password">
+
+<div class="row">
+<label><input type="checkbox"> Remember Me</label>
+<a href="#" onclick="openReset()">Forgot Password</a>
+</div>
+
+<button onclick="login()">Login</button>
+
+<p class="signup">
+Don't have an account
+<a href="signup.html">Sign Up</a>
+</p>
+
+</div>
+
+<!-- Password Reset Box -->
+<div class="login-card" id="resetBox" style="display:none">
+
+<h2>Password Reset</h2>
+
+<input id="resetEmail" placeholder="Enter Email">
+
+<button onclick="sendOTP()">Send OTP</button>
+
+<div id="otpSection" style="display:none">
+
+<input id="otpInput" placeholder="Enter OTP">
+
+<input id="newPass" type="password" placeholder="New Password">
+
+<button onclick="verifyOTP()">Verify OTP and Update</button>
+
+</div>
+
+</div>
+
+<script>
+
+let generatedOTP="";
+
+function login(){
+
+let email=document.getElementById("email").value
+let pass=document.getElementById("password").value
+
+let savedEmail=localStorage.getItem("email")
+let savedPass=localStorage.getItem("password")
+
+if(email===savedEmail && pass===savedPass){
+
+window.location.href="shop.html"
+
+}else{
+
+alert("Wrong login details")
+
+}
+
+}
+
+function openReset(){
+document.getElementById("resetBox").style.display="block"
+}
+
+function sendOTP(){
+
+let email=document.getElementById("resetEmail").value
+let savedEmail=localStorage.getItem("email")
+
+if(email!==savedEmail){
+alert("Email not found")
+return
+}
+
+generatedOTP=Math.floor(1000+Math.random()*9000)
+
+alert("Your OTP is: "+generatedOTP)
+
+document.getElementById("otpSection").style.display="block"
+
+}
+
+function verifyOTP(){
+
+let otp=document.getElementById("otpInput").value
+let newPass=document.getElementById("newPass").value
+
+if(otp==generatedOTP){
+
+localStorage.setItem("password",newPass)
+
+alert("Password updated")
+
+location.reload()
+
+}else{
+
+alert("Wrong OTP")
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

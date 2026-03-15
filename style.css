@@ -1,0 +1,115 @@
+body{
+margin:0;
+font-family:Arial;
+}
+
+.shop-body{
+background:#111;
+color:white;
+padding:30px;
+}
+
+.shop-title{
+text-align:center;
+margin-bottom:25px;
+font-size:36px;
+}
+
+.section-title{
+margin-bottom:20px;
+}
+
+.search-bar{
+width:420px;
+padding:12px 16px;
+border-radius:30px;
+border:none;
+outline:none;
+font-size:16px;
+display:block;
+margin:0 auto 20px auto;
+background:#1f1f1f;
+color:white;
+box-shadow:0 4px 12px rgba(0,0,0,0.4);
+}
+
+.categories{
+text-align:center;
+margin-bottom:25px;
+}
+
+.categories button{
+background:#2e7d32;
+color:white;
+border:none;
+padding:8px 18px;
+margin:5px;
+border-radius:20px;
+cursor:pointer;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.product-card{
+background:#1b1b1b;
+padding:20px;
+border-radius:12px;
+text-align:center;
+transition:0.3s;
+box-shadow:0 4px 12px rgba(0,0,0,0.5);
+}
+
+.product-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:12px;
+}
+
+.qty{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+margin-top:10px;
+}
+
+.qty button{
+background:#ffcc00;
+border:none;
+padding:8px 14px;
+border-radius:6px;
+font-size:18px;
+cursor:pointer;
+}
+
+.qty span{
+font-size:16px;
+width:40px;
+text-align:center;
+}
+
+.kg-label{
+font-size:13px;
+color:#bbb;
+margin-top:4px;
+}
+
+.pay-btn{
+margin-top:25px;
+padding:14px 28px;
+background:#2e7d32;
+border:none;
+color:white;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+display:block;
+margin-left:auto;
+margin-right:auto;
+}
